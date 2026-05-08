@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SpeakUp – Habla • Aprende • Crece</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1a2db8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: SPLASH / WELCOME -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+    </div>
+    <div class="splash-content">
+      <div class="logo-wrap animate-pop">
+        <div class="logo-bubble">
+          <div class="logo-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="56" height="52" rx="14" fill="url(#grad1)" opacity="0.15"/>
+              <rect x="8" y="8" width="56" height="52" rx="14" stroke="url(#grad1)" stroke-width="3"/>
+              <path d="M36 60 L28 68" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="30" cy="26" r="7" fill="url(#grad1)"/>
+              <path d="M18 44 Q18 36 30 36 Q38 36 40 40" stroke="url(#grad1)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M45 28 Q48 31 45 34" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M49 25 Q54 31 49 37" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M53 22 Q60 31 53 40" stroke="#4ade80" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+              <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1a2db8"/>
+                  <stop offset="100%" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-name animate-slide-up" style="animation-delay:0.2s">
+        <span class="brand-speak">Speak</span><span class="brand-up">Up</span>
+      </div>
+      <div class="brand-tagline animate-slide-up" style="animation-delay:0.35s">
+        <span>Habla</span> <span class="dot">•</span> <span>Aprende</span> <span class="dot green">•</span> <span class="green">Crece</span>
+      </div>
+      <p class="splash-desc animate-slide-up" style="animation-delay:0.5s">
+        Mejora tu pronunciación en inglés con inteligencia artificial. ¡Empieza a hablar con confianza!
+      </p>
+
+      <button class="btn-primary animate-slide-up" style="animation-delay:0.65s" onclick="goTo('screen-levels')">
+        ¡Comenzar ahora!
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="splash-note animate-fade" style="animation-delay:0.8s">🎤 Necesitarás tu micrófono activado</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: LEVEL SELECTION -->
+  <div id="screen-levels" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goTo('screen-splash')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="header-logo">
+        <span class="brand-speak">Speak</span><span class="brand-up">Up</span>
+      </div>
+    </div>
+
+    <div class="levels-content">
+      <h2 class="levels-title">Elige tu nivel</h2>
+      <p class="levels-subtitle">¿En qué punto estás en tu journey de inglés?</p>
+
+      <div class="levels-grid">
+        <div class="level-card level-basic" onclick="selectLevel('basic')">
+          <div class="level-emoji">🌱</div>
+          <div class="level-badge basic-badge">Básico</div>
+          <h3>Starter</h3>
+          <p>Palabras simples, saludos y vocabulario cotidiano</p>
+          <ul class="level-topics">
+            <li>✓ Saludos y despedidas</li>
+            <li>✓ Colores y números</li>
+            <li>✓ Palabras del día a día</li>
+          </ul>
+          <div class="level-arrow">→</div>
+        </div>
+
+        <div class="level-card level-inter" onclick="selectLevel('intermediate')">
+          <div class="level-emoji">🚀</div>
+          <div class="level-badge inter-badge">Intermedio</div>
+          <h3>Explorer</h3>
+          <p>Frases completas y pronunciación de vocales complejas</p>
+          <ul class="level-topics">
+            <li>✓ Frases cotidianas</li>
+            <li>✓ Vocales difíciles</li>
+            <li>✓ Situaciones reales</li>
+          </ul>
+          <div class="level-arrow">→</div>
+        </div>
+
+        <div class="level-card level-adv" onclick="selectLevel('advanced')">
+          <div class="level-emoji">⚡</div>
+          <div class="level-badge adv-badge">Avanzado</div>
+          <h3>Champion</h3>
+          <p>Oraciones complejas, contracciones y fluidez natural</p>
+          <ul class="level-topics">
+            <li>✓ Contracciones naturales</li>
+            <li>✓ Expresiones idiomáticas</li>
+            <li>✓ Fluidez y ritmo</li>
+          </ul>
+          <div class="level-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: PRACTICE -->
+  <div id="screen-practice" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goTo('screen-levels')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="header-logo">
+        <span class="brand-speak">Speak</span><span class="brand-up">Up</span>
+      </div>
+      <div class="progress-wrap">
+        <span id="progress-text">1/5</span>
+      </div>
+    </div>
+
+    <div class="practice-content">
+      <div class="level-indicator">
+        <span id="level-label">Nivel Básico</span>
+        <span id="level-emoji-label">🌱</span>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="phrase-card">
+        <p class="phrase-label">Pronuncia esta frase:</p>
+        <h2 class="phrase-text" id="phrase-text">Hello, how are you?</h2>
+        <p class="phrase-translation" id="phrase-translation">Hola, ¿cómo estás?</p>
+        <button class="btn-listen" id="btn-listen" onclick="listenPhrase()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M19.07 4.93a10 10 0 010 14.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.54 8.46a5 5 0 010 7.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Escuchar pronunciación
+        </button>
+      </div>
+
+      <div class="record-section">
+        <p class="record-hint" id="record-hint">Toca el botón y habla claramente</p>
+        <div class="record-btn-wrap">
+          <div class="record-ripple" id="record-ripple"></div>
+          <button class="btn-record" id="btn-record" onclick="toggleRecord()">
+            <svg id="mic-icon" width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
+              <path d="M5 10a7 7 0 0014 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="record-label">Grabar</span>
+          </button>
+        </div>
+
+        <div class="waveform" id="waveform">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+
+        <div class="transcript-box" id="transcript-box" style="display:none">
+          <p class="transcript-label">Lo que dijiste:</p>
+          <p class="transcript-text" id="transcript-text"></p>
+        </div>
+      </div>
+
+      <div class="ai-loading" id="ai-loading" style="display:none">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p>La IA está evaluando tu pronunciación...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: FEEDBACK -->
+  <div id="screen-feedback" class="screen">
+    <div class="screen-header">
+      <div class="header-logo">
+        <span class="brand-speak">Speak</span><span class="brand-up">Up</span>
+      </div>
+    </div>
+
+    <div class="feedback-content">
+      <div class="score-section">
+        <div class="score-circle-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e8eaf6" stroke-width="8"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#scoreGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+              id="score-arc" transform="rotate(-90 60 60)"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1a2db8"/>
+                <stop offset="100%" stop-color="#22c55e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-inner">
+            <span class="score-number" id="score-number">0</span>
+            <span class="score-label">/ 100</span>
+          </div>
+        </div>
+        <div class="score-emoji" id="score-emoji">🎉</div>
+        <h2 class="score-title" id="score-title">¡Excelente!</h2>
+      </div>
+
+      <div class="feedback-card">
+        <div class="feedback-row">
+          <div class="feedback-item">
+            <span class="fb-label">Dijiste:</span>
+            <span class="fb-value said" id="fb-said"></span>
+          </div>
+          <div class="feedback-item">
+            <span class="fb-label">Objetivo:</span>
+            <span class="fb-value target" id="fb-target"></span>
+          </div>
+        </div>
+        <div class="ai-feedback-box">
+          <div class="ai-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Análisis IA
+          </div>
+          <p class="ai-feedback-text" id="ai-feedback-text">Cargando análisis...</p>
+        </div>
+      </div>
+
+      <div class="feedback-actions">
+        <button class="btn-secondary" onclick="retryPhrase()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 4v6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Intentar de nuevo
+        </button>
+        <button class="btn-primary" id="btn-next" onclick="nextPhrase()">
+          Siguiente frase
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: LEVEL COMPLETE -->
+  <div id="screen-complete" class="screen">
+    <div class="complete-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+    </div>
+    <div class="complete-content">
+      <div class="complete-trophy">🏆</div>
+      <h2 class="complete-title">¡Nivel Completado!</h2>
+      <p class="complete-subtitle" id="complete-subtitle">Has terminado el nivel Básico</p>
+
+      <div class="complete-stats">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-score">0</span>
+          <span class="stat-lbl">Puntaje promedio</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-phrases">5</span>
+          <span class="stat-lbl">Frases practicadas</span>
+        </div>
+      </div>
+
+      <div class="complete-actions">
+        <button class="btn-secondary" onclick="goTo('screen-levels')">Cambiar nivel</button>
+        <button class="btn-primary" onclick="restartLevel()">
+          ¡Repetir nivel!
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M1 4v6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
